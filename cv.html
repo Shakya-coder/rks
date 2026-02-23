@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rohit Kumar Shakya — CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #060b14;
+    --cyan: #00f5d4;
+    --orange: #ff6b2b;
+    --text: #c8d8e8;
+    --dim: #4a6080;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-serif; min-height: 100vh; cursor: none; }
+
+  .cursor { width: 12px; height: 12px; background: var(--cyan); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); box-shadow: 0 0 20px #00f5d480; transition: width .2s, height .2s, background .2s; }
+  .cursor-ring { width: 36px; height: 36px; border: 1.5px solid var(--cyan); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); opacity: .5; }
+
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(6,11,20,0.95);
+    border-bottom: 1px solid rgba(0,245,212,0.12);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo { font-family: 'Orbitron', monospace; font-weight: 900; font-size: 1.1rem; color: var(--cyan); letter-spacing: 3px; text-shadow: 0 0 20px #00f5d480; }
+  .back-btn {
+    font-family: 'Share Tech Mono', monospace; font-size: 0.8rem; color: var(--orange);
+    border: 1px solid var(--orange); padding: 0.5rem 1.4rem; text-decoration: none;
+    letter-spacing: 2px; transition: all .3s; cursor: none;
+    clip-path: polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+  }
+  .back-btn:hover { background: var(--orange); color: var(--bg); box-shadow: 0 0 20px #ff6b2b80; }
+
+  body::after {
+    content: '';
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.06) 2px, rgba(0,0,0,0.06) 4px);
+    pointer-events: none; z-index: 1;
+  }
+
+  .page-wrapper { max-width: 1000px; margin: 0 auto; padding: 4rem 2rem; position: relative; z-index: 2; }
+
+  .page-label { font-family: 'Share Tech Mono', monospace; font-size: 0.72rem; color: var(--orange); letter-spacing: 5px; margin-bottom: 0.8rem; }
+  .page-label::before { content: '// '; }
+  .page-title { font-family: 'Orbitron', monospace; font-size: 2rem; font-weight: 700; color: #fff; margin-bottom: 2.5rem; }
+  .page-title span { color: var(--cyan); }
+
+  .cv-container {
+    border: 1px solid rgba(0,245,212,0.2);
+    background: rgba(10,18,32,0.9);
+    padding: 2rem;
+    position: relative;
+  }
+  .cv-container::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--cyan), var(--orange), var(--cyan));
+  }
+
+  .cv-actions {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;
+  }
+  .cv-info { font-family: 'Share Tech Mono', monospace; font-size: 0.75rem; color: var(--dim); letter-spacing: 2px; }
+
+  .download-btn {
+    font-family: 'Share Tech Mono', monospace; font-size: 0.8rem;
+    background: var(--cyan); color: var(--bg); padding: 0.7rem 2rem;
+    text-decoration: none; letter-spacing: 2px; font-weight: 700;
+    clip-path: polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+    transition: all .3s; cursor: none; display: inline-flex; align-items: center; gap: 0.6rem;
+  }
+  .download-btn:hover { background: #fff; box-shadow: 0 0 30px #00f5d4aa; transform: translateY(-2px); }
+
+  /* THE REAL PDF VIEWER */
+  .pdf-frame {
+    width: 100%;
+    height: 88vh;
+    border: none;
+    display: block;
+    background: #fff;
+  }
+
+  .fallback-note {
+    margin-top: 1.2rem;
+    padding: 1rem 1.5rem;
+    border: 1px dashed rgba(0,245,212,.2);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--dim);
+    letter-spacing: 1.5px;
+    line-height: 2;
+    text-align: center;
+  }
+  .fallback-note a { color: var(--orange); text-decoration: none; border-bottom: 1px solid var(--orange); }
+  .fallback-note a:hover { color: #fff; }
+  .fallback-note span { color: var(--cyan); }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <div class="nav-logo">RKS</div>
+  <a href="index.html" class="back-btn">← BACK TO PORTFOLIO</a>
+</nav>
+
+<div class="page-wrapper">
+  <div class="page-label">Curriculum Vitae</div>
+  <h2 class="page-title">My <span>Resume</span></h2>
+
+  <div class="cv-container">
+    <div class="cv-actions">
+      <div class="cv-info">// ROHIT_KUMAR_SHAKYA_CV.PDF &nbsp;|&nbsp; ECE ENGINEER</div>
+      <a href="CV_updated.pdf" download="Rohit_Kumar_Shakya_CV.pdf" class="download-btn">
+        ↓ DOWNLOAD CV
+      </a>
+    </div>
+
+    <!-- YOUR REAL PDF DISPLAYED HERE — just keep CV_updated.pdf in same folder -->
+    <iframe
+      class="pdf-frame"
+      src="CV_updated.pdf"
+      title="Rohit Kumar Shakya CV">
+    </iframe>
+
+  
+  </div>
+</div>
+
+<script>
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cursor.style.left=mx+'px'; cursor.style.top=my+'px'; });
+function animRing(){ rx+=(mx-rx)*.12; ry+=(my-ry)*.12; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(animRing); }
+animRing();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ cursor.style.width='20px'; cursor.style.height='20px'; cursor.style.background='var(--orange)'; });
+  el.addEventListener('mouseleave',()=>{ cursor.style.width='12px'; cursor.style.height='12px'; cursor.style.background='var(--cyan)'; });
+});
+</script>
+</body>
+</html>
